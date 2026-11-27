@@ -31,22 +31,20 @@
 
 ## 安装
 
-**从仓库安装** —— 在 DeepSeek Harness 里打开 **插件 → 添加插件**，填入仓库地址：
+**用工具安装** —— 已发布到 npm，包名即可安装：
 
 ```
-https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat
+plugin_manager install_bundle dsh-plugin-deepseek-sidechat
 ```
 
-或用工具：
+**在应用里安装** —— 打开 **插件 → 添加插件**，填入同一个包名：
 
 ```
-plugin_manager install_bundle https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat
+dsh-plugin-deepseek-sidechat
 ```
 
 **从本地副本安装** —— 克隆后打开 **插件 → 添加插件** 选择该目录。目录安装是链接式的，改完 `client.js` 再切换
 插件开关即会重载。
-
-**从 npm 安装** —— 包名 `dsh-plugin-deepseek-sidechat`，直接填包名即可。
 
 只有结果里出现 `application: applied` 才算装上；是否真正生效要看 `warnings` 和插件行的 `fiberPhase`。
 

@@ -32,10 +32,6 @@
         "zh": "选中文本，在右侧栏向 DeepSeek 网页版提问，不打断当前对话。带自动发送开关。"
       },
       "author": "cute_orange",
-      "homepage": "https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat",
-      "repository": {
-        "url": "https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat"
-      },
       "metadata": {
         "category": "chat",
         "keywords": ["deepseek", "sidebar", "sidechat", "quote"],
@@ -47,9 +43,7 @@
           "version": "1.1.0",
           "publishTimestamp": 0,
           "source": {
-            "type": "git",
-            "url": "https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat.git",
-            "commit": "0000000000000000000000000000000000000000"
+            "type": "npm"
           },
           "engines": {}
         }

@@ -16,14 +16,6 @@
   "author": {
     "name": "cute_orange"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat.git"
-  },
-  "homepage": "https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat#readme",
-  "bugs": {
-    "url": "https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat/issues"
-  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

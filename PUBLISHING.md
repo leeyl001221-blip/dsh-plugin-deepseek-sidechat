@@ -56,7 +56,7 @@ git config user.email "你的GitHub邮箱"
 
 ## 3. 本地提交
 
-仓库已经 `git init`（分支 `main`），**首次提交已完成**，作者是 `cute_orange <329477246+leeyl001221-blip@users.noreply.github.com>`。
+仓库已经 `git init`（分支 `main`），**首次提交已完成**，作者邮箱用的是 GitHub 的 noreply 地址。
 若之后又改了文件，只需：
 
 ```sh

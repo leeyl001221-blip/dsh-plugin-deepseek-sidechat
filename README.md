@@ -33,22 +33,20 @@ this bundle is disabled, the stock pill returns unchanged.
 
 ## Install
 
-**From this repository** — in DeepSeek Harness open **Plugins → Add plugin** and enter the repository URL:
+**By tool** — the package is published to npm, so its name alone installs it:
 
 ```
-https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat
+plugin_manager install_bundle dsh-plugin-deepseek-sidechat
 ```
 
-Or by tool:
+**From the app** — open **Plugins → Add plugin** and enter the same package name:
 
 ```
-plugin_manager install_bundle https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat
+dsh-plugin-deepseek-sidechat
 ```
 
 **From a local clone** — clone it, then **Plugins → Add plugin** and choose the folder. Local directory
 installation links the checkout, so editing `client.js` and toggling the plugin's row reloads it.
-
-**From npm** — `dsh-plugin-deepseek-sidechat` is published, so the package name alone installs it.
 
 Installation succeeds only when the result says `application: applied`; `warnings` and the plugin row's
 `fiberPhase` are what decide whether it is live.
