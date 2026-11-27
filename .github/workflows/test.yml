@@ -1,0 +1,46 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The bundle declares no dependencies: `react` comes from the page's
+      # baseline module table, so there is nothing to install.
+      - name: Behaviour tests
+        run: node test/planner.test.cjs .
+
+      - name: Bundle tests
+        run: node test/bundle.test.cjs .
+
+      - name: Syntax check
+        run: |
+          node --check client.js
+          node --check index.js
+
+      - name: Manifest and locale JSON parse
+        run: |
+          node -e "for (const f of ['package.json','locale/en.json','locale/zh.json']) JSON.parse(require('node:fs').readFileSync(f,'utf8'))"
+
+      - name: Packed file list is what the manifest promises
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e "
+            const [info] = require('./pack.json')
+            const paths = info.files.map(f => f.path)
+            const required = ['index.js','client.js','cordis.patch.yml','locale/en.json','locale/zh.json','icon.svg','docs/DETAIL.md','docs/DETAIL.zh.md','docs/preview.svg','package.json','README.md','README.zh.md','LICENSE']
+            const missing = required.filter(p => !paths.includes(p))
+            if (missing.length) { console.error('missing from tarball:', missing); process.exit(1) }
+            console.log('tarball ok:', paths.length, 'files,', info.unpackedSize, 'bytes')
+          "

@@ -1,0 +1,12 @@
+# Normalize to LF in the repository regardless of the contributor's platform.
+# CI runs on Linux; a CRLF client.js would still work, but diffs and the packed
+# tarball should not depend on who committed.
+* text=auto eol=lf
+
+# Binaries and images are left byte-for-byte.
+*.svg text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.tgz binary

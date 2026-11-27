@@ -1,0 +1,12 @@
+# Dependencies and packed output
+node_modules/
+*.tgz
+package-lock.json
+pnpm-lock.yaml
+
+# Local tooling
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

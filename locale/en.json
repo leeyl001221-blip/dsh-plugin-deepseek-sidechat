@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DeepSeek side chat",
+    "description": "Adds an Ask in sidebar action beside Quote text when you select conversation text, and opens the DeepSeek web app in a right-Sidebar column. Questions asked there never enter this conversation, so the agent keeps working while you look something up. Its toolbar has an Auto-send switch: on, the selected text is submitted in the side panel without pressing that page's send button; off, it waits in the page's input box for you to send. Auto-send is stored in this browser and applies from the next question, never resending one already asked. DeepSeek submits queries of up to 800 characters that way; a longer selection is only prefilled. In the desktop app the page runs in an isolated embedded browser; on the web build the page may refuse to be embedded, so use Open in browser.",
+    "detail": "docs/DETAIL.md"
+  }
+}

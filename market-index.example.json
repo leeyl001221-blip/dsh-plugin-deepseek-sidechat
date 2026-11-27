@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "title": {
+    "en": "My DSH plugins",
+    "zh": "我的 DSH 插件"
+  },
+  "description": {
+    "en": "Bundles published from this account for DeepSeek Harness.",
+    "zh": "本账号为 DeepSeek Harness 发布的 bundle。"
+  },
+  "metadata": {
+    "categories": {
+      "chat": {
+        "title": {
+          "en": "Chat",
+          "zh": "对话"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-deepseek-sidechat",
+      "title": {
+        "en": "DeepSeek side chat",
+        "zh": "DeepSeek 侧边提问"
+      },
+      "description": {
+        "en": "Select text, then ask DeepSeek's web app in a right-sidebar column without interrupting the current chat. Includes an auto-send switch.",
+        "zh": "选中文本，在右侧栏向 DeepSeek 网页版提问，不打断当前对话。带自动发送开关。"
+      },
+      "author": "cute_orange",
+      "homepage": "https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat",
+      "repository": {
+        "url": "https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat"
+      },
+      "metadata": {
+        "category": "chat",
+        "keywords": ["deepseek", "sidebar", "sidechat", "quote"],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 0,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/leeyl001221-blip/dsh-plugin-deepseek-sidechat.git",
+            "commit": "0000000000000000000000000000000000000000"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}

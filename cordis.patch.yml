@@ -1,0 +1,3 @@
+- insert:
+    - id: deepseek-sidechat
+      name: dsh-plugin-deepseek-sidechat
