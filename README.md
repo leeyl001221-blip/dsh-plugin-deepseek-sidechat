@@ -94,8 +94,12 @@ your own risk**). Verified on DSH `0.2.2-rc.5`:
 
 **Costs and risks:** the login cookie is written to disk and becomes readable by other processes under the
 same Windows user; DSH updates overwrite the patch and it must be reapplied; you are editing an installed
-program's directory and should confirm permissions and keep a backup. **This repository ships no automatic
-patcher and gives no warranty for this change.**
+program's directory and should confirm permissions and keep a backup.
+
+To avoid maintaining this by hand, see **`tools/persistent-login/`** in this repository: it auto-detects the DSH
+install, checks permissions, and creates a scheduled task (logon + every 6 hours) that reapplies the patch, with
+uninstall/rollback scripts. See that directory's README. **It is an optional system-level tool, separate from the
+plugin, and comes with no warranty.**
 
 ## Disclaimer
 
