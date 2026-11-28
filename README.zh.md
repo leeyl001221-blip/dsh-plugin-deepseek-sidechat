@@ -61,6 +61,32 @@ dsh-plugin-deepseek-sidechat
   DSH 若改动其中任何一个，这里都需要同步修改。未声明 `engines.dsh`——与官方 bundle 的做法一致——所以安装不会
   被版本挡住；版本不匹配会在运行时暴露。
 
+### 侧边栏每次重启都要重新登录 DeepSeek
+
+这不是本插件的缺陷，而是 DSH 桌面版的既有设计：侧边栏浏览器用**内存分区**创建 guest
+（`main.js` 里 `dsh-sidebar-browser-${randomUUID()}`），没有 `persist:` 前缀。主进程一重启，分区 UUID 重新生成，
+DeepSeek 的登录态随之丢失。DSH 自带的浏览器标签页也是同样行为。插件只能通过 `bridge.acquire()` 拿到主进程给的分区，
+无法自行改为持久化。
+
+如果你希望登录态跨重启保留，需要改 DSH 主进程文件（**系统级修改，需自行承担风险**）。已验证的做法（DSH
+`0.2.2-rc.5`）：
+
+1. 找到 `<DSH 安装目录>\resources\app\lib\main.js`，先备份。
+2. 定位唯一一行：
+   ```js
+   partition = `dsh-sidebar-browser-${randomUUID()}`;
+   ```
+3. 改为基于 workspace 哈希的磁盘分区：
+   ```js
+   partition = `persist:dsh-sidebar-browser-${createHash("sha256").update(workspace).digest("hex").slice(0, 32)}`;
+   ```
+   `createHash` 在该文件顶部已从 `node:crypto` 导入，写法与 DSH 自身的持久分区一致。
+4. 用 `node --check main.js` 确认语法，然后完全重启 DSH。第一次仍需登录，之后登录态会落盘保留。
+
+**代价与风险**：① 登录态写进磁盘，同机同用户下其他程序可读取该 Electron userData；② DSH 更新会覆盖此改动，
+需重新打补丁；③ 改的是程序安装目录，操作前请自行确认你有权限且已备份。**本仓库不提供自动补丁脚本，也不对这项
+修改提供任何担保。**
+
 ## 免责说明
 
 请在使用前读完这一节。

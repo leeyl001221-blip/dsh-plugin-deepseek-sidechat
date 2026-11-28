@@ -67,6 +67,36 @@ Installation succeeds only when the result says `application: applied`; `warning
   is declared — matching the shipped bundles — so installation is not version-gated; a mismatch shows up at
   runtime instead.
 
+### The Sidebar asks for a DeepSeek login again after every restart
+
+This is a DSH desktop design choice, not a plugin defect. Its sidebar browser uses an **in-memory** Electron
+partition (`dsh-sidebar-browser-${randomUUID()}` in `main.js`), with no `persist:` prefix. When the main process
+restarts, a new UUID is generated and the DeepSeek login is gone. DSH's own browser tab behaves the same way.
+The plugin can only take whatever partition the main process hands it through `bridge.acquire()`; it cannot
+make that partition persistent on its own.
+
+To keep the login across restarts you must patch the DSH main process file (**a system-level change; do it at
+your own risk**). Verified on DSH `0.2.2-rc.5`:
+
+1. Locate `<DSH install>\resources\app\lib\main.js` and back it up.
+2. Find the single line:
+   ```js
+   partition = `dsh-sidebar-browser-${randomUUID()}`;
+   ```
+3. Replace it with a disk-backed partition keyed by the workspace:
+   ```js
+   partition = `persist:dsh-sidebar-browser-${createHash("sha256").update(workspace).digest("hex").slice(0, 32)}`;
+   ```
+   `createHash` is already imported from `node:crypto` at the top of that file; this matches DSH's own
+   persistent-partition style.
+4. Verify with `node --check main.js`, then fully restart DSH. You still log in once; after that the session
+   survives restarts.
+
+**Costs and risks:** the login cookie is written to disk and becomes readable by other processes under the
+same Windows user; DSH updates overwrite the patch and it must be reapplied; you are editing an installed
+program's directory and should confirm permissions and keep a backup. **This repository ships no automatic
+patcher and gives no warranty for this change.**
+
 ## Disclaimer
 
 Read this section before using the plugin.
